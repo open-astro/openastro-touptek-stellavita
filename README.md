@@ -19,6 +19,8 @@ is baked into the image:
   into the initramfs, so the USB 3.0 ports work out of the box. The BCM2711's
   own USB 2.0 controller is enabled in host mode (`dtoverlay=dwc2` - vendor
   setup) for the internal USB 2.0 hub and microSD card reader.
+- **WiFi antenna** - `dtparam=ant2` at the top of `config.txt` selects the
+  CM4's external antenna connector instead of the onboard PCB antenna.
 - **Buzzer** - the OpenAstro jingle plays on the piezo (GPIO 12) once the
   board is up, so you know it's ready without a screen
   (`/usr/local/sbin/openastro-beep`).
