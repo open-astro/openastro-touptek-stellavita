@@ -76,6 +76,17 @@ else
     exit 1
 fi
 
+# The StellaVita's WiFi uses the CM4's external antenna connector. The CM4
+# defaults to its onboard PCB antenna, so select the external one with
+# dtparam=ant2. It is a base device tree parameter: a dtparam that follows a
+# dtoverlay line in config.txt is applied to that overlay instead, and the
+# stock file loads vc4-kms-v3d (and the block below appends dwc2). Put it at
+# the very top so nothing precedes it.
+grep -q '^dtparam=ant2' "$CONFIG_TXT" || {
+    sed -i '1i # OpenAstro StellaVita: use the external WiFi antenna (must precede any dtoverlay)\ndtparam=ant2\n' \
+        "$CONFIG_TXT"
+}
+
 # The StellaVita's internal USB 2.0 hub (with the GL0727 microSD reader)
 # hangs off the BCM2711's USB 2.0 OTG controller, which is disabled by
 # default on CM4. The vendor image enables it via dwc2 in host mode
